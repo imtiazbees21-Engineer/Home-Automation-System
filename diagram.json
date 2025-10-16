@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "Imtiaz Ali Mukhtiar Ali",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -3,
+      "left": -152.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-ir-remote", "id": "remote1", "top": -124.8, "left": 336, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -3.6,
+      "left": 176.6,
+      "rotate": 90,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-ir-receiver",
+      "id": "ir1",
+      "top": 89.98,
+      "left": -332.95,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 13.55,
+      "left": 96,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 178.6,
+      "left": 116.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -66.9,
+      "left": -187.8,
+      "attrs": { "temperature": "19.3" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -16.8,
+      "left": 241.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -214.4,
+      "left": 34.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "uno:GND.3", "ir1:GND", "black", [ "h0" ] ],
+    [ "ir1:VCC", "uno:5V", "red", [ "h38.4", "v-9.6" ] ],
+    [ "ir1:DAT", "uno:2", "green", [ "h19.2", "v115.2", "h268.8", "v9.6" ] ],
+    [ "led1:C", "r1:2", "green", [ "h0" ] ],
+    [ "r1:1", "uno:GND.1", "green", [ "v57.6", "h-19.2" ] ],
+    [ "servo1:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "servo1:V+", "uno:5V", "green", [ "v-28.8", "h-38.5", "v134.4", "h-288", "v-134.4" ] ],
+    [ "servo1:PWM", "uno:9", "green", [ "v0" ] ],
+    [ "dht1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "dht1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "dht1:SDA", "uno:7", "green", [ "v230.4", "h288.1", "v-115.2" ] ],
+    [ "led1:A", "uno:12", "green", [ "h-26", "v60" ] ],
+    [ "bz1:1", "uno:GND.1", "green", [ "v0" ] ],
+    [ "bz1:2", "uno:4", "green", [ "v0" ] ],
+    [ "lcd1:GND", "uno:GND.3", "black", [ "h-172.8", "v326.4" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h-163.2", "v297.7" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h-240", "v365" ] ],
+    [ "lcd1:SCL", "uno:A5", "green", [ "h-230.4", "v19.5" ] ]
+  ],
+  "dependencies": {}
+}
